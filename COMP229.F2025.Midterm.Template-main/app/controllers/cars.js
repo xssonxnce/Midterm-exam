@@ -3,7 +3,7 @@ let CarModel = require('../models/cars');
 module.exports.getCar = async function (req, res, next) {
   try {
     // Find one using the id sent in the parameter of the request
-    let car = await CarModel.findById(req.params.id);
+    let car = await CarModel.findOne({ _id: req.params.id });
 
     res.json(car);
 
@@ -19,8 +19,7 @@ module.exports.create = async function (req, res, next) {
     let car = req.body;
 
     // Insert into the DB
-    let newCar = new CarModel(car);
-    let result = await newCar.save();
+    let result = await CarModel.create(car);
     console.log("Result: " + result);
 
     // Send a response
@@ -56,11 +55,11 @@ module.exports.getAll = async function (req, res, next) {
 module.exports.update = async function (req, res, next) {
   try {
     // Get input from the request
-    let updatedCar = CarModel(req.body);
-    updatedCar._id = req.params.id;
+    // Note: The logic here is kept similar to your original, but fixed.
+    let carToUpdate = req.body;
 
     // Submit the change
-    let result = await CarModel.updateOne({ _id: req.params.id }, updatedCar);
+    let result = await CarModel.updateOne({ _id: req.params.id }, carToUpdate);
     console.log("Result: " + result);
 
     // Handle the result: send a response.
